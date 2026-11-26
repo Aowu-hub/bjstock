@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="bjstock-version" content="v2026.11.17-0946">
+<meta name="bjstock-version" content="v2026.11.27-0513">
 <meta name="theme-color" content="#140a20">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
@@ -11,8 +11,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="BJ Stock">
 <title>Stock Master V2 • Admin</title>
-<link rel="stylesheet" href="run.css?v2026.11.17-0946">
-<script src="run.js?v2026.11.17-0946"></script>
+<link rel="stylesheet" href="run.css?v2026.11.27-0513">
+<script src="run.js?v2026.11.27-0513"></script>
   <meta name="smv2-file" content="SMV2_FILE:SMV2_Index patch 2026-10-31">
 <!-- SMV2_Index.html
      Stock Master V2 page shell. Pulls in SMV2_Styles (CSS) and
@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-.smv2-file-stamp::after { content: "SMV2_FILE:SMV2_Styles patch 2026-11-17"; }
+.smv2-file-stamp::after { content: "SMV2_FILE:SMV2_Styles patch 2026-11-25"; }
 /* SMV2_Styles.html — ALL styles for every page (admin, viewer, New House Stocks, login), merged 01/10/2026.
    Stock Master V2 — all CSS. Theme tokens, background system, HUD
    corner brackets and the spinning star checkbox are carried over from
@@ -3051,6 +3051,9 @@ button.loT:hover, button.loT:focus-visible { border-color: var(--brass); box-sha
 button.loT.on { border-color: rgba(107,200,140,.9); background: rgba(107,200,140,.14); }
 .loPicked { display: inline-flex; gap: 4px; align-items: baseline; padding: 2px 8px; border-radius: var(--radius-sm); border: 1px solid rgba(107,200,140,.7); }
 .loBy { color: var(--ink-dim); font-size: max(12px, calc(11px * var(--fs))); }
+.loL .loNo.loTw { color: #9fe3d8; border-color: rgba(94, 214, 196, .55); border-style: solid; }   /* 📂 counted twice (25/11/2026) */
+.loG { font-size: max(12px, calc(11px * var(--fs))); padding: 0 6px; border-radius: var(--radius-pill); background: rgba(255, 255, 255, .06); color: var(--ink-dim); white-space: nowrap; }
+.loG.g-SURE, .loG.g-OTHER { color: #9ff0b8; } .loG.g-MAYBE { color: #ffe08a; } .loG.g-BRAND { color: #f5b0ff; } .loG.g-SEVERAL { color: #a9c8ff; }
 .loGone { color: #ffb3a8; font-size: max(12px, calc(11.5px * var(--fs))); }
 .loAsk { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; padding: 8px 10px;
   border-radius: var(--radius-sm); border: 1px solid rgba(255,214,102,.55); background: rgba(255,214,102,.08); }

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="bjstock-version" content="v2026.11.17-0946">
+<meta name="bjstock-version" content="v2026.11.27-0513">
 <meta name="theme-color" content="#140a20">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
@@ -11,9 +11,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="BJ Stock">
 <title>BJ Stock • สต๊อก</title>
-<link rel="stylesheet" href="run.css?v2026.11.17-0946">
-<script src="run.js?v2026.11.17-0946"></script>
-  <meta name="smv2-file" content="SMV2_FILE:SMV2_Stock patch 2026-11-17">
+<link rel="stylesheet" href="run.css?v2026.11.27-0513">
+<script src="run.js?v2026.11.27-0513"></script>
+  <meta name="smv2-file" content="SMV2_FILE:SMV2_Stock patch 2026-11-25">
 <!-- SMV2_Stock.html
      "สต๊อกบ้านใหม่ • New House Stocks" — its own page: <web app URL>?page=stock
      (optional &section=<our section name>, &q=<search>, &admin=<key> adds "Sync now").
@@ -36,7 +36,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-.smv2-file-stamp::after { content: "SMV2_FILE:SMV2_Styles patch 2026-11-17"; }
+.smv2-file-stamp::after { content: "SMV2_FILE:SMV2_Styles patch 2026-11-25"; }
 /* SMV2_Styles.html — ALL styles for every page (admin, viewer, New House Stocks, login), merged 01/10/2026.
    Stock Master V2 — all CSS. Theme tokens, background system, HUD
    corner brackets and the spinning star checkbox are carried over from
@@ -3057,6 +3057,9 @@ button.loT:hover, button.loT:focus-visible { border-color: var(--brass); box-sha
 button.loT.on { border-color: rgba(107,200,140,.9); background: rgba(107,200,140,.14); }
 .loPicked { display: inline-flex; gap: 4px; align-items: baseline; padding: 2px 8px; border-radius: var(--radius-sm); border: 1px solid rgba(107,200,140,.7); }
 .loBy { color: var(--ink-dim); font-size: max(12px, calc(11px * var(--fs))); }
+.loL .loNo.loTw { color: #9fe3d8; border-color: rgba(94, 214, 196, .55); border-style: solid; }   /* 📂 counted twice (25/11/2026) */
+.loG { font-size: max(12px, calc(11px * var(--fs))); padding: 0 6px; border-radius: var(--radius-pill); background: rgba(255, 255, 255, .06); color: var(--ink-dim); white-space: nowrap; }
+.loG.g-SURE, .loG.g-OTHER { color: #9ff0b8; } .loG.g-MAYBE { color: #ffe08a; } .loG.g-BRAND { color: #f5b0ff; } .loG.g-SEVERAL { color: #a9c8ff; }
 .loGone { color: #ffb3a8; font-size: max(12px, calc(11.5px * var(--fs))); }
 .loAsk { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; padding: 8px 10px;
   border-radius: var(--radius-sm); border: 1px solid rgba(255,214,102,.55); background: rgba(255,214,102,.08); }
@@ -6585,8 +6588,9 @@ window.SMV2_FILE_COMMON = 'SMV2_FILE:SMV2_Common patch 2026-11-17';   // 🔎 fi
 (function () {
   var L = { o: null, host: null, rows: [], n: {}, f: 'SURE', q: '', pick: {}, ask: '', open: '', pq: '', models: null, lim: 200, busy: {}, all: false };
   var G = [
+    ['TWICE', '📂', 'นับซ้ำ', 'Counted twice'],
     ['SURE', '🟢', 'แน่ใจ', 'Sure'], ['OTHER', '🟢', 'แน่ใจ · ต่างชนิด', 'Sure · other section'], ['SEVERAL', '🔀', 'หลายตัว', 'Several'],
-    ['MAYBE', '🟡', 'อาจใช่', 'Maybe'], ['NONE', '⚪', 'ไม่พบ', 'None'], ['BOUND', '🔗', 'ผูกแล้ว', 'Bound'], ['NOT', '✕', 'ไม่ใช่', 'Not the same']
+    ['MAYBE', '🟡', 'อาจใช่', 'Maybe'], ['BRAND', '⬢', 'ต่างแบรนด์', 'Other brand'], ['NONE', '⚪', 'ไม่พบ', 'None'], ['BOUND', '🔗', 'ผูกแล้ว', 'Bound'], ['NOT', '✕', 'ไม่ใช่', 'Not the same']
   ];
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -6598,7 +6602,8 @@ window.SMV2_FILE_COMMON = 'SMV2_FILE:SMV2_Common patch 2026-11-17';   // 🔎 fi
     r[fn].apply(r, args);
   }
   function cmp(a, b, sa, sb) { return window.SMV2ModelCmp ? SMV2ModelCmp(sa || '', a, sb || '', b) : String(a).localeCompare(String(b)); }   // ↕ A→Z then 0→9
-  function gOf(r) { return r.same ? 'BOUND' : r.not ? 'NOT' : r.grade; }
+  function gOf(r) { return r.same ? 'BOUND' : r.not ? 'NOT' : r.twice ? 'TWICE' : r.grade; }   // 📂 counted twice = its own tab (25/11/2026)
+  function gName(g) { var x = G.filter(function (y) { return y[0] === g; })[0]; return x ? x[1] + ' ' + x[2] + ' • ' + x[3] : g; }
   function sure(r) { return !r.same && !r.not && (r.grade === 'SURE' || r.grade === 'OTHER') && r.cands.length === 1; }
   function hay(r) { return r._h || (r._h = SMV2Find.sq([r.model, r.brand, r.spec, r.sec].concat(r.cands.map(function (c) { return c[2] + ' ' + c[1]; })).concat(r.same ? [r.same.model] : []).join(' ').toLowerCase())); }
   function shown() {
@@ -6623,7 +6628,7 @@ window.SMV2_FILE_COMMON = 'SMV2_FILE:SMV2_Common patch 2026-11-17';   // 🔎 fi
   }
   function rowHtml(r) {
     var g = gOf(r), p = pickOf(r), acts = '', to = '';
-    if (r.same) to = tgtHtml([r.same.sec, r.same.brand, r.same.model, r.same.now || '', r.same.pack || 0, ''], r.sec, 'span') + (r.same.gone ? '<small class="loGone" title="ไม่พบรุ่นนี้ในรายการโกดังแล้ว (เปลี่ยนชื่อ?) ผูกใหม่ • This counted model is not in the Warehouse list any more (renamed?) — bind again">⚠ ไม่พบแล้ว • gone</small>' : '') + (r.same.by ? '<small class="loBy" title="' + esc(r.same.at) + '">' + esc(r.same.by) + '</small>' : '');
+    if (r.same) to = tgtHtml([r.same.sec, r.same.brand, r.same.model, r.same.now || '', r.same.pack || 0, ''], r.sec, 'span') + (r.same.gone ? '<small class="loGone" title="ไม่พบรุ่นนี้ในรายการโกดังแล้ว (เปลี่ยนชื่อ?) ผูกใหม่ • This counted model is not in the Warehouse list any more (renamed?) — bind again">⚠ ไม่พบแล้ว • gone</small>' : '') + (r.same.via ? '<small class="loBy" title="ผูกกับชื่อนี้ไว้ ซึ่งผูกต่อไปยังรุ่นในชีต • Bound to this name, which is bound on to the sheet model">↪ ' + esc(r.same.via) + '</small>' : '') + (r.same.by ? '<small class="loBy" title="' + esc(r.same.at) + '">' + esc(r.same.by) + '</small>' : '');
     else if (r.not) to = '<span class="lkNo">✕ ไม่ใช่รุ่นเดียวกัน • not the same model</span>';
     else if (r.cands.length > 1) to = '<span class="loCh" title="แตะเพื่อเลือก • Tap to pick">' + r.cands.map(function (c) { return tgtHtml(c, r.sec, 'button').replace('class="loT"', 'class="loT' + (p === c ? ' on' : '') + '"'); }).join('') + '</span>';
     else if (r.cands.length === 1) to = tgtHtml(r.cands[0], r.sec, 'span');
@@ -6640,14 +6645,16 @@ window.SMV2_FILE_COMMON = 'SMV2_FILE:SMV2_Common patch 2026-11-17';   // 🔎 fi
     var ask = L.ask && L.ask.split('|')[0] === String(r.row) ? L.ask.split('|')[1] : '';
     return '<div class="loRow g-' + g + (ask ? ' ask' : '') + '" data-r="' + r.row + '">' +
       '<span class="loL" title="' + esc(tip) + '"><b class="loM">' + esc(r.model) + '</b>' + (r.brand ? '<i class="lkB">' + esc(r.brand) + '</i>' : '') +
-        (r.spec ? '<small>⌁ ' + esc(r.spec) + '</small>' : '') + (r.pack ? '<small class="loPk">📦' + esc(r.pack) + '</small>' : '') + '<em class="loNo">no count</em></span>' +
+        (r.spec ? '<small>⌁ ' + esc(r.spec) + '</small>' : '') + (r.pack ? '<small class="loPk">📦' + esc(r.pack) + '</small>' : '') +
+        (r.twice ? '<em class="loNo loTw" title="นับในข้อความ LINE / แอป แต่ไม่รวมกับแถวในชีตสต๊อก แสดงเป็น 2 แถว • Counted in LINE texts / the app but not joined to its stock-sheet row — shows as 2 rows">📂 นับซ้ำ • counted twice · ' + esc(r.now !== '' ? r.now : '–') + '</em>' +
+          (!r.same && !r.not ? '<small class="loG g-' + esc(r.grade) + '">' + esc(gName(r.grade)) + '</small>' : '') : '<em class="loNo">no count</em>') + '</span>' +
       '<span class="lkArrow" aria-hidden="true">→</span><span class="loTo">' + to + '</span><span class="lkActs">' + acts + '</span>' +
       (ask ? askHtml(r, ask, p) : '') +
       (L.open === String(r.row) ? '<div class="lkPick"><input type="search" class="lkPickQ" placeholder="🔍 พิมพ์รุ่น / แบรนด์ / ชนิด • type model / brand / section" value="' + esc(L.pq) + '" aria-label="ค้นหารุ่นที่นับ • Search the counted models"><div class="lkPickL">' + pickList(r) + '</div></div>' : '') +
       '</div>';
   }
   function askHtml(r, what, p) {
-    var t = what === 'bind' && p ? 'ผูก • Bind <b>' + esc(r.model) + '</b> → <b>' + esc(p[2]) + '</b>' + (p[1] ? ' ' + esc(p[1]) : '') + ' ? <small>หายจากรายการ 📤 · พิมพ์ชื่อเดิมก็เจอ • leaves the 📤 lists · its old name finds the counted one</small>'
+    var t = what === 'bind' && p ? 'ผูก • Bind <b>' + esc(r.model) + '</b> → <b>' + esc(p[2]) + '</b>' + (p[1] ? ' ' + esc(p[1]) : '') + ' ? <small>' + (r.twice ? 'ยอดนับ LINE / แอปรวมเข้าแถวในชีต (ใช้ชื่อ / แบรนด์ของชีต) · พิมพ์ชื่อเดิมก็เจอ • its LINE / app counts join the sheet row (the sheet\'s name + brand) · the old name still finds it' : 'หายจากรายการ 📤 · พิมพ์ชื่อเดิมก็เจอ • leaves the 📤 lists · its old name finds the counted one') + '</small>'
       : what === 'not' ? 'ไม่ใช่รุ่นเดียวกัน • Not the same model: <b>' + esc(r.model) + '</b> ? <small>ไม่เสนออีก • never offered again</small>'
       : 'ล้าง • Clear <b>' + esc(r.model) + '</b> ? <small>' + (r.same ? 'กลับมาเป็นแถวของตัวเองใน 📤 • shows as its own row in 📤 again' : 'กลับไปรอตรวจ • back to be checked') + '</small>';
     return '<div class="loAsk" role="alertdialog" aria-label="ยืนยัน • Confirm"><span>' + t + '</span><span class="loAskB">' +
@@ -6664,7 +6671,7 @@ window.SMV2_FILE_COMMON = 'SMV2_FILE:SMV2_Common patch 2026-11-17';   // 🔎 fi
   }
   function bulk() { return L.rows.filter(function (r) { return !L.busy[r.row] && gOf(r) === L.f && sure(r); }); }
   function draw() {
-    var list = shown(), n = count(), groups = {}, order = [], b = (L.f === 'SURE' || L.f === 'OTHER') ? bulk() : [];
+    var list = shown(), n = count(), groups = {}, order = [], b = (L.f === 'SURE' || L.f === 'OTHER' || L.f === 'TWICE') ? bulk() : [];
     list.slice(0, L.lim).forEach(function (r) { if (!groups[r.sec]) { groups[r.sec] = []; order.push(r.sec); } groups[r.sec].push(r); });
     var busyN = Object.keys(L.busy).length;
     L.host.innerHTML = '<div class="lkWrap loWrap">' +
@@ -6677,7 +6684,9 @@ window.SMV2_FILE_COMMON = 'SMV2_FILE:SMV2_Common patch 2026-11-17';   // 🔎 fi
         b.slice(0, 4).map(function (r) { return esc(r.model) + ' → ' + esc(r.cands[0][2]); }).join(' · ') + (b.length > 4 ? ' …' : '') + '</small></span><span class="loAskB">' +
         '<button type="button" class="btn-ghost small" data-allno="1">ยกเลิก • Cancel</button><button type="button" class="btn-primary small" data-allyes="1">✓ ยืนยัน ' + b.length + ' • Confirm</button></span></div>' : '') +
       '<p class="lkLead">📚 รุ่นใน SMV2_Items ที่ไม่ตรงกับรุ่นที่นับ (แสดงซ้ำเป็น "no count" ใน 📤) → 🏭 รุ่นที่นับ · ผูกแล้ว = หายจากรายการ 📤 พิมพ์ชื่อเดิมก็เจอรุ่นที่นับ ไม่มีอะไรถูกลบ • ' +
-        'SMV2_Items models with no exact counted match (shown twice in 📤) → the counted model · bound = gone from the 📤 lists, its old name finds the counted one, nothing is deleted</p>' +
+        'SMV2_Items models with no exact counted match (shown twice in 📤) → the counted model · bound = gone from the 📤 lists, its old name finds the counted one, nothing is deleted' +
+        (L.f === 'TWICE' ? '<br>📂 นับซ้ำ = นับใน LINE / แอปด้วยชื่อหรือแบรนด์ที่ต่างจากชีต จึงขึ้น 2 แถว ผูกแล้วยอดรวมเป็นแถวเดียวของชีต · ⬢ ต่างแบรนด์ ผูกทีละแถวเท่านั้น • ' +
+          'Counted twice = counted in LINE / the app under a name or brand that differs from the sheet, so it shows as 2 rows; bound = one sheet row with both histories · ⬢ other brand is bound one by one only' : '') + '</p>' +
       (busyN ? '<div class="loSaving"><span class="auroraLoader tiny"><span></span></span> ⏳ กำลังบันทึก ' + busyN + ' รายการ… • Saving ' + busyN + '…</div>' : '') +
       (list.length ? order.map(function (s) {
         return '<section class="lkGrp"><h4 title="' + esc(s) + '">🗂 ' + esc(s) + ' <small>' + groups[s].length + '</small></h4>' + groups[s].map(rowHtml).join('') + '</section>';
