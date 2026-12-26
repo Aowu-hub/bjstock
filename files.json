@@ -1,20 +1,20 @@
 {
- "version": "v2026.12.26-1222",
+ "version": "v2026.12.26-1228",
  "files": {
   ".nojekyll": "e3b0c44298fc1c14",
   "README.md": "8820c07e84fe6783",
-  "admin.html": "4846f4546e4285a4",
+  "admin.html": "8083b66f827cf0b3",
   "icons/icon-180.png": "c87d9afa8ecf0f79",
   "icons/icon-192.png": "aa94c55fd1371eda",
   "icons/icon-512.png": "b8513d9cb5a94a6f",
-  "index.html": "9e69a57f3be78543",
+  "index.html": "51e23850983edaea",
   "link.json": "7829ab1695859c20",
   "manifest.webmanifest": "a69478b1fdfad879",
   "run.css": "41cb201d3cc13f9d",
   "run.js": "d5776eddb65df396",
-  "stock.html": "5923ab485eeec6fe",
+  "stock.html": "8e66b2533421d9ef",
   "sw.js": "27b1ee2b8f962770",
-  "version.js": "32ef54c77e6e2b1d",
-  "view.html": "6c8dbb8a55a61f55"
+  "version.js": "f86c68cba38a7eaa",
+  "view.html": "d5bd809550d51205"
  }
 }
